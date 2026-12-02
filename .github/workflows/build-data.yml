@@ -1,6 +1,6 @@
 # Checks NOAA and ECCC every 15 minutes for new model runs and publishes
 # derived per-site forecast documents to the private R2 bucket named by the
-# METEO_R2_BUCKET repository variable. A no-new-run check is cheap (one
+# METEO_R2_BUCKET variable. A no-new-run check is cheap (one
 # listing/capabilities request per model plus one manifest GET); uploads only
 # happen when a run actually advances.
 #
@@ -23,6 +23,9 @@ jobs:
   noaa:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    environment:
+      name: automation
+      deployment: false
     concurrency:
       group: build-noaa
       cancel-in-progress: false
@@ -45,6 +48,9 @@ jobs:
   eccc-dd:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    environment:
+      name: automation
+      deployment: false
     concurrency:
       group: build-eccc-dd
       cancel-in-progress: false
@@ -66,6 +72,9 @@ jobs:
   eccc-hpfx:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    environment:
+      name: automation
+      deployment: false
     concurrency:
       group: build-eccc-hpfx
       cancel-in-progress: false
@@ -87,6 +96,9 @@ jobs:
   terrain:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    environment:
+      name: automation
+      deployment: false
     concurrency:
       group: terrain
       cancel-in-progress: false

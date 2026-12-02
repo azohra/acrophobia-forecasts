@@ -16,14 +16,14 @@ build fetches `sites.json` from the bucket at run time and fails if it's missing
 
 ## Configuration
 
-GitHub Actions secrets (Settings → Secrets and variables → Actions):
+Secrets in the `automation` environment (Settings → Environments), which only `main` can use:
 
 - `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` — an R2 API token scoped to the dataset bucket only
+
+And variables in the same environment:
+
 - `R2_ENDPOINT` — `https://<account-id>.r2.cloudflarestorage.com`, passed to the engine as
   `METEO_S3_ENDPOINT`
-
-And one repository variable:
-
 - `METEO_R2_BUCKET` — the destination bucket name
 
 Don't set `METEO_DATA_BASE`. Without it the engine reads its own publish state through the
