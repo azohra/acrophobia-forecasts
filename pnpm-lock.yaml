@@ -9,30 +9,35 @@ importers:
   .:
     devDependencies:
       '@azohra/meteo.forecast':
-        specifier: 0.6.3
-        version: 0.6.3
+        specifier: 0.7.0
+        version: 0.7.0
 
 packages:
 
-  '@azohra/meteo.briefing@0.7.1':
-    resolution: {integrity: sha512-0S5BOTdbyj+sBWL6TetiqCM3OGILv7U/eMr20ypRBw/aBTl/9tt9uoBrLv9BVq83jTFpDCxW3wwev1DsYaMaTw==}
+  '@azohra/meteo.briefing@0.8.0':
+    resolution: {integrity: sha512-J9cfoYsDjMoS6ygp91Cw2GtXaKSuwf9eCtNbXwkJeriYDNYeLSZu5rq1nlPb6QrS34iGRtT1JkFlJQby9mS10w==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      react:
+        optional: true
+
+  '@azohra/meteo.core@0.4.0':
+    resolution: {integrity: sha512-UX5DcFpzY5us4V89VAIucrXlt2HPNx0XCY8ao7m4HgHymGYxm3ChI+fF3tZwijPaT8qkRfYWpc8xG/jWvpf/4A==}
     engines: {node: '>=22'}
 
-  '@azohra/meteo.core@0.3.2':
-    resolution: {integrity: sha512-oNsSFFwOHpq1ULMS2JiesMIWZDSyecsSMXViOm+Fb3AcQn2/eYnuadzJk3wfO50eNzfnR4eR5phq7SU69RiI3g==}
-    engines: {node: '>=22'}
-
-  '@azohra/meteo.forecast@0.6.3':
-    resolution: {integrity: sha512-qukxef1vK+m3jryeYH9QjDdRagPlscmNZN6lOUalLfJYnxEtBTgUKyav4P9zcYLv1bt+XzUqjnkD3N+DJ4Z9Sw==}
+  '@azohra/meteo.forecast@0.7.0':
+    resolution: {integrity: sha512-dL9WplT+mmSm3Wob7QmzIlOtxf0nvEi5eeppD5K3Hsa+EaPmXMqMr1qRbQxNGVw2fIRqjtxNRd7IxVhURhtStA==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@azohra/meteo.grib@0.1.5':
-    resolution: {integrity: sha512-NAslOcwCEk4kCAsTUPRILP0Fy8Sdeiln80WHQT8BeQLq+0WsKBFZ3YQ6lFlUpiWYh2tuH0YVKFiV3VQcPVD1iQ==}
+  '@azohra/meteo.grib@0.2.0':
+    resolution: {integrity: sha512-nUVLomNYFXoO2jFp2EyQnSp9Q0jDkHy1d4SxbOfjkXtEvD3Le9hvNktM5AowkgMyKLhdw9ZtQis+MpGVZYpVfw==}
     engines: {node: '>=22'}
 
-  '@azohra/meteo.j2k@0.2.1':
-    resolution: {integrity: sha512-tDCARDIPrTLBYWCIgarogaveuX/ZxVaMstdlfRKc/QnMMUAUOR7ticS1cmUU0cxhOXHlycaWC1zcfE8gWLBFWA==}
+  '@azohra/meteo.j2k@0.2.2':
+    resolution: {integrity: sha512-+UsbuAMnKDXwQDibah7Va0lRRg9Y9xA3zpmwqBvalg38Q6E0giESZrpxa+9aJqP7kuep2LaUmG3WxXvuJ3k4qg==}
     engines: {node: '>=22'}
 
   '@cornerstonejs/codec-openjpeg@1.3.1':
@@ -42,17 +47,8 @@ packages:
   '@petamoriken/float16@3.9.3':
     resolution: {integrity: sha512-8awtpHXCx/bNpFt4mt2xdkgtgVvKqty8VbjHI/WWWQuEw+KLzFot3f4+LkQY9YmOtq7A5GdOnqoIC8Pdygjk2g==}
 
-  ajv@8.20.0:
-    resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
-
   aws4fetch@1.0.20:
     resolution: {integrity: sha512-/djoAN709iY65ETD6LKCtyyEI04XIBP5xVvfmNxsEP0uJB5tyaGBztSryRr4HqMStr9R06PisQE7m9zDTXKu6g==}
-
-  fast-deep-equal@3.1.3:
-    resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
-
-  fast-uri@3.1.9:
-    resolution: {integrity: sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==}
 
   geotiff@3.0.5:
     resolution: {integrity: sha512-OWcL9S9+yDZ6iAlXMt32T1iwUApJM8UiD47xbm6ZP1h33d10fqkPs14EG/ttT5EnefpZSx3G15iDFC5FxUNUwA==}
@@ -60,9 +56,6 @@ packages:
 
   h5wasm@0.10.3:
     resolution: {integrity: sha512-W4Jy5ExtX/VNbyD8GdOBckDuj6AL16TemppVNxZsV3rJZEWCv2sxlCzOttZLer3zkMttbDYsWHl0qt1z3Bln+Q==}
-
-  json-schema-traverse@1.0.0:
-    resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
 
   lerc@3.0.0:
     resolution: {integrity: sha512-Rm4J/WaHhRa93nCN2mwWDZFoRVF18G1f47C+kvQWyHGEZxFpTUi73p7lMVSAndyxGt6lJ2/CFbOcf9ra5p8aww==}
@@ -88,10 +81,6 @@ packages:
     resolution: {integrity: sha512-AAFUA5O1d83pIHEhJwWCq/RQcRukCkn/NSm2QsTEMle5f2hP0ChI2+3Xb051PZCkLryI/Ir1MVKviT2FIloaTQ==}
     engines: {node: '>=12'}
 
-  require-from-string@2.0.2:
-    resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
-    engines: {node: '>=0.10.0'}
-
   web-worker@1.5.0:
     resolution: {integrity: sha512-RiMReJrTAiA+mBjGONMnjVDP2u3p9R1vkcGz6gDIrOMT3oGuYwX2WRMYI9ipkphSuE5XKEhydbhNEJh4NY9mlw==}
 
@@ -109,50 +98,42 @@ packages:
 
 snapshots:
 
-  '@azohra/meteo.briefing@0.7.1':
+  '@azohra/meteo.briefing@0.8.0':
     dependencies:
-      '@azohra/meteo.core': 0.3.2
+      '@azohra/meteo.core': 0.4.0
       zod: 4.6.7
 
-  '@azohra/meteo.core@0.3.2':
+  '@azohra/meteo.core@0.4.0':
     dependencies:
       zod: 4.6.7
 
-  '@azohra/meteo.forecast@0.6.3':
+  '@azohra/meteo.forecast@0.7.0':
     dependencies:
-      '@azohra/meteo.briefing': 0.7.1
-      '@azohra/meteo.core': 0.3.2
-      '@azohra/meteo.grib': 0.1.5
-      ajv: 8.20.0
+      '@azohra/meteo.briefing': 0.8.0
+      '@azohra/meteo.core': 0.4.0
+      '@azohra/meteo.grib': 0.2.0
       aws4fetch: 1.0.20
       geotiff: 3.0.5
       h5wasm: 0.10.3
       proj4: 2.21.0(geotiff@3.0.5)
       zod: 4.6.7
+    transitivePeerDependencies:
+      - react
 
-  '@azohra/meteo.grib@0.1.5':
+  '@azohra/meteo.grib@0.2.0':
     dependencies:
-      '@azohra/meteo.j2k': 0.2.1
+      '@azohra/meteo.j2k': 0.2.2
+    optionalDependencies:
       '@cornerstonejs/codec-openjpeg': 1.3.1
 
-  '@azohra/meteo.j2k@0.2.1': {}
+  '@azohra/meteo.j2k@0.2.2': {}
 
-  '@cornerstonejs/codec-openjpeg@1.3.1': {}
+  '@cornerstonejs/codec-openjpeg@1.3.1':
+    optional: true
 
   '@petamoriken/float16@3.9.3': {}
 
-  ajv@8.20.0:
-    dependencies:
-      fast-deep-equal: 3.1.3
-      fast-uri: 3.1.9
-      json-schema-traverse: 1.0.0
-      require-from-string: 2.0.2
-
   aws4fetch@1.0.20: {}
-
-  fast-deep-equal@3.1.3: {}
-
-  fast-uri@3.1.9: {}
 
   geotiff@3.0.5:
     dependencies:
@@ -166,8 +147,6 @@ snapshots:
       zstddec: 0.2.0
 
   h5wasm@0.10.3: {}
-
-  json-schema-traverse@1.0.0: {}
 
   lerc@3.0.0: {}
 
@@ -185,8 +164,6 @@ snapshots:
       geotiff: 3.0.5
 
   quick-lru@6.1.2: {}
-
-  require-from-string@2.0.2: {}
 
   web-worker@1.5.0: {}
 

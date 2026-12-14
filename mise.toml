@@ -128,8 +128,6 @@ run = [
   { task = "build:data:goes18-aod" },
   { task = "build:data:hrrr-conus" },
   { task = "build:data:gfs" },
-  { task = "build:data:nam" },
-  { task = "build:data:nam-conus-nest" },
   { task = "build:data:rrfs" },
 ]
 
@@ -172,24 +170,10 @@ extends = "forecast:publisher"
 description = "GFS 25 km"
 vars = { model = "gfs", name = "GFS" }
 
-[tasks."build:data:nam"]
-extends = "forecast:publisher"
-description = "NAM 12 km"
-vars = { model = "nam", name = "NAM 12 km" }
-
-[tasks."build:data:nam-conus-nest"]
-extends = "forecast:publisher"
-description = "NAM CONUS nest 3 km"
-vars = { model = "nam-conus-nest", name = "NAM nest" }
-
 [tasks."build:data:rrfs"]
 extends = "forecast:publisher"
 description = "RRFS 3 km (experimental)"
 vars = { model = "rrfs", name = "RRFS" }
-# NOAA's parallel feed moved to noaa-rrfs-ops-pds when the prototype bucket
-# stopped updating on 2026-08-12 (SCN 26-48). Remove once the engine default
-# points here.
-env = { METEO_RRFS_BASE = "https://noaa-rrfs-ops-pds.s3.amazonaws.com" }
 
 # ECCC models on the dd.weather.gc.ca mirror.
 
