@@ -9,13 +9,13 @@ importers:
   .:
     devDependencies:
       '@azohra/meteo.forecast':
-        specifier: 0.7.0
-        version: 0.7.0
+        specifier: 0.7.1
+        version: 0.7.1
 
 packages:
 
-  '@azohra/meteo.briefing@0.8.0':
-    resolution: {integrity: sha512-J9cfoYsDjMoS6ygp91Cw2GtXaKSuwf9eCtNbXwkJeriYDNYeLSZu5rq1nlPb6QrS34iGRtT1JkFlJQby9mS10w==}
+  '@azohra/meteo.briefing@0.8.1':
+    resolution: {integrity: sha512-kdOhf9FDVTl65hk5V4c+BDdJKSrklXnDmDlMOC7Jf13LK6ShCgHSqwmANCTXaYM4gRaC8GPps3/ZByiTyZKmjg==}
     engines: {node: '>=22'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
@@ -27,8 +27,8 @@ packages:
     resolution: {integrity: sha512-UX5DcFpzY5us4V89VAIucrXlt2HPNx0XCY8ao7m4HgHymGYxm3ChI+fF3tZwijPaT8qkRfYWpc8xG/jWvpf/4A==}
     engines: {node: '>=22'}
 
-  '@azohra/meteo.forecast@0.7.0':
-    resolution: {integrity: sha512-dL9WplT+mmSm3Wob7QmzIlOtxf0nvEi5eeppD5K3Hsa+EaPmXMqMr1qRbQxNGVw2fIRqjtxNRd7IxVhURhtStA==}
+  '@azohra/meteo.forecast@0.7.1':
+    resolution: {integrity: sha512-Uzq0vZYzcP30QGKPFUiNNfEAzqGd9waPCtAVMxUH6DjFN8MUPiNJlbqwqFD0kjCQ4vQFf4jeRxVbGClR3tlB8A==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -98,7 +98,7 @@ packages:
 
 snapshots:
 
-  '@azohra/meteo.briefing@0.8.0':
+  '@azohra/meteo.briefing@0.8.1':
     dependencies:
       '@azohra/meteo.core': 0.4.0
       zod: 4.6.7
@@ -107,9 +107,9 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@azohra/meteo.forecast@0.7.0':
+  '@azohra/meteo.forecast@0.7.1':
     dependencies:
-      '@azohra/meteo.briefing': 0.8.0
+      '@azohra/meteo.briefing': 0.8.1
       '@azohra/meteo.core': 0.4.0
       '@azohra/meteo.grib': 0.2.0
       aws4fetch: 1.0.20
