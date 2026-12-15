@@ -9,13 +9,13 @@ importers:
   .:
     devDependencies:
       '@azohra/meteo.forecast':
-        specifier: 0.7.1
-        version: 0.7.1
+        specifier: 0.7.3
+        version: 0.7.3
 
 packages:
 
-  '@azohra/meteo.briefing@0.8.1':
-    resolution: {integrity: sha512-kdOhf9FDVTl65hk5V4c+BDdJKSrklXnDmDlMOC7Jf13LK6ShCgHSqwmANCTXaYM4gRaC8GPps3/ZByiTyZKmjg==}
+  '@azohra/meteo.briefing@0.9.0':
+    resolution: {integrity: sha512-J6Q7SX6AO4V62MhDigdzUDkUrzCqomDvdFHwsijyrAgLQKqLSyCiJh/VtdyGMIsb4i58EEIilBIDvY02VqSsiA==}
     engines: {node: '>=22'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
@@ -23,21 +23,21 @@ packages:
       react:
         optional: true
 
-  '@azohra/meteo.core@0.4.0':
-    resolution: {integrity: sha512-UX5DcFpzY5us4V89VAIucrXlt2HPNx0XCY8ao7m4HgHymGYxm3ChI+fF3tZwijPaT8qkRfYWpc8xG/jWvpf/4A==}
+  '@azohra/meteo.core@0.5.0':
+    resolution: {integrity: sha512-teKbtv93PPtZBFUQutDLbozuY7e1btIeq0KyyOB3c7BolHOxKLY2xtG3ciL4PpTL0sQXVIjU/BFelJ69TuWebQ==}
     engines: {node: '>=22'}
 
-  '@azohra/meteo.forecast@0.7.1':
-    resolution: {integrity: sha512-Uzq0vZYzcP30QGKPFUiNNfEAzqGd9waPCtAVMxUH6DjFN8MUPiNJlbqwqFD0kjCQ4vQFf4jeRxVbGClR3tlB8A==}
+  '@azohra/meteo.forecast@0.7.3':
+    resolution: {integrity: sha512-VIAR/zM35yczEFIY5Jjku2Pezq+LzhiMfzAUT+OQ3yBuKZ2Ac3ep/MjRQeHkXCT2vJXPra/4UYUaviQle7PWRg==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@azohra/meteo.grib@0.2.0':
-    resolution: {integrity: sha512-nUVLomNYFXoO2jFp2EyQnSp9Q0jDkHy1d4SxbOfjkXtEvD3Le9hvNktM5AowkgMyKLhdw9ZtQis+MpGVZYpVfw==}
+  '@azohra/meteo.grib@0.2.1':
+    resolution: {integrity: sha512-Phv9Xldz5euG+FHAIJVSILPqSvv9iseVFjkTJIRc4uZjb+tc7KUBq+WE1NnTc0pEcQt4zNvVfVM3ud/2cIbdRQ==}
     engines: {node: '>=22'}
 
-  '@azohra/meteo.j2k@0.2.2':
-    resolution: {integrity: sha512-+UsbuAMnKDXwQDibah7Va0lRRg9Y9xA3zpmwqBvalg38Q6E0giESZrpxa+9aJqP7kuep2LaUmG3WxXvuJ3k4qg==}
+  '@azohra/meteo.j2k@0.2.3':
+    resolution: {integrity: sha512-+l7qXSHdyfD/BOb/GxWA39ApVgYMPtAyNkC3vleq6Af5Gf4wWAKSEJJSyUWLcET2XkTb1JR9xdkBiO9ZaJXtnQ==}
     engines: {node: '>=22'}
 
   '@cornerstonejs/codec-openjpeg@1.3.1':
@@ -54,8 +54,13 @@ packages:
     resolution: {integrity: sha512-OWcL9S9+yDZ6iAlXMt32T1iwUApJM8UiD47xbm6ZP1h33d10fqkPs14EG/ttT5EnefpZSx3G15iDFC5FxUNUwA==}
     engines: {node: '>=10.19'}
 
-  h5wasm@0.10.3:
-    resolution: {integrity: sha512-W4Jy5ExtX/VNbyD8GdOBckDuj6AL16TemppVNxZsV3rJZEWCv2sxlCzOttZLer3zkMttbDYsWHl0qt1z3Bln+Q==}
+  h5wasm@0.11.1:
+    resolution: {integrity: sha512-Q1dGlEFah+ulsRn1tMUjhnIk1jknhRsWMxNtkvCDFW9T5tsr7bOcFhPQ82wIpqCaIfyW524jn3/DmWtnoJEGPg==}
+    peerDependencies:
+      h5wasm-plugins: ^0.4.0
+    peerDependenciesMeta:
+      h5wasm-plugins:
+        optional: true
 
   lerc@3.0.0:
     resolution: {integrity: sha512-Rm4J/WaHhRa93nCN2mwWDZFoRVF18G1f47C+kvQWyHGEZxFpTUi73p7lMVSAndyxGt6lJ2/CFbOcf9ra5p8aww==}
@@ -98,35 +103,36 @@ packages:
 
 snapshots:
 
-  '@azohra/meteo.briefing@0.8.1':
+  '@azohra/meteo.briefing@0.9.0':
     dependencies:
-      '@azohra/meteo.core': 0.4.0
+      '@azohra/meteo.core': 0.5.0
       zod: 4.6.7
 
-  '@azohra/meteo.core@0.4.0':
+  '@azohra/meteo.core@0.5.0':
     dependencies:
       zod: 4.6.7
 
-  '@azohra/meteo.forecast@0.7.1':
+  '@azohra/meteo.forecast@0.7.3':
     dependencies:
-      '@azohra/meteo.briefing': 0.8.1
-      '@azohra/meteo.core': 0.4.0
-      '@azohra/meteo.grib': 0.2.0
+      '@azohra/meteo.briefing': 0.9.0
+      '@azohra/meteo.core': 0.5.0
+      '@azohra/meteo.grib': 0.2.1
       aws4fetch: 1.0.20
       geotiff: 3.0.5
-      h5wasm: 0.10.3
+      h5wasm: 0.11.1
       proj4: 2.21.0(geotiff@3.0.5)
       zod: 4.6.7
     transitivePeerDependencies:
+      - h5wasm-plugins
       - react
 
-  '@azohra/meteo.grib@0.2.0':
+  '@azohra/meteo.grib@0.2.1':
     dependencies:
-      '@azohra/meteo.j2k': 0.2.2
+      '@azohra/meteo.j2k': 0.2.3
     optionalDependencies:
       '@cornerstonejs/codec-openjpeg': 1.3.1
 
-  '@azohra/meteo.j2k@0.2.2': {}
+  '@azohra/meteo.j2k@0.2.3': {}
 
   '@cornerstonejs/codec-openjpeg@1.3.1':
     optional: true
@@ -146,7 +152,7 @@ snapshots:
       xml-utils: 1.10.2
       zstddec: 0.2.0
 
-  h5wasm@0.10.3: {}
+  h5wasm@0.11.1: {}
 
   lerc@3.0.0: {}
 
