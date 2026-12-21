@@ -1,11 +1,11 @@
 {
- "name": "acrophobia-forecasts",
+ "name": "forecasts",
  "version": "1.0.0",
  "private": true,
  "type": "module",
- "description": "Public forecast-data publisher for Acrophobia",
+ "description": "Public forecast-data publisher for Azohra (Acrophobia club sites and Canadian XC hubs)",
  "devDependencies": {
-  "@azohra/meteo.forecast": "0.7.5"
+  "@azohra/meteo.forecast": "0.8.0"
  },
  "engines": {
   "node": ">=24"

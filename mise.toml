@@ -43,7 +43,7 @@ flag "--s3-endpoint <url>" env="METEO_S3_ENDPOINT" required=#true help="R2 S3 en
 flag "--bucket <name>" env="METEO_R2_BUCKET" required=#true help="Destination R2 bucket name"
 '''
 run = [
-  'pnpm exec meteo forecast build --model {{vars.model}} --sites dataset --output data || echo "::warning::{{vars.name}} build failed"',
+  'pnpm exec meteo forecast build --model {{vars.model}} --sites dataset --sites xc-sites.json --output data || echo "::warning::{{vars.name}} build failed"',
   'pnpm exec meteo forecast publish --model {{vars.model}}',
 ]
 
@@ -225,7 +225,7 @@ env.METEO_DATAMART_BASE = "https://hpfx.collab.science.gc.ca"
 extends = "forecast:publisher"
 description = "Sync site-context.json with the site catalogue; warn if the engine pin trails npm"
 run = [
-  "pnpm exec meteo forecast terrain --sync",
+  "pnpm exec meteo forecast terrain --sync --sites dataset --sites xc-sites.json",
   '''
 latest=$(pnpm view @azohra/meteo.forecast version)
 pinned=$(node -p "require('@azohra/meteo.forecast/package.json').version")

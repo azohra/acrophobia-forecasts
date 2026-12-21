@@ -1,18 +1,32 @@
-# Acrophobia forecasts
+# Azohra forecasts
 
-GitHub Actions operator that builds the Acrophobia forecast dataset. It runs on a schedule, builds
-NOAA and ECCC weather products, and writes the results to a private Cloudflare R2 bucket.
-[`azohra/acrophobia.ca`](https://github.com/azohra/acrophobia.ca) reads that bucket through its
-Worker binding — the website and this publisher are separate repos on purpose.
+GitHub Actions operator that builds the shared Azohra forecast dataset. It runs on a schedule,
+builds NOAA and ECCC weather products, and writes the results to a private Cloudflare R2 bucket.
+[`azohra/acrophobia.ca`](https://github.com/azohra/acrophobia.ca) and
+[`azohra/xc`](https://github.com/azohra/xc) read from that bucket — the websites and this
+publisher are separate repos on purpose.
 
-Every 15 minutes the workflow checks each provider for a new model run, builds any launch sites
-listed in the dataset's `sites.json`, publishes each completed model immediately, and updates the
-dataset's `runs.json` index. The build engine is the published npm package
+Every 15 minutes the workflow checks each provider for a new model run, builds the merged launch
+catalogue (`--sites dataset --sites xc-sites.json`), publishes each completed model immediately,
+and updates the dataset's `runs.json` index. The build engine is the published npm package
 `@azohra/meteo.forecast`, pinned in `package.json`.
 
-This repo only contains the workflows and the engine pin — no site data. Launch-site identity
-(`sites.json` and the derived `site-context.json`) lives in the R2 bucket, not in this repo. Each
-build fetches `sites.json` from the bucket at run time and fails if it's missing.
+## Site catalogues and regional domains
+
+Each run merges two site catalogues by `slug` in a single pass over the provider GRIB2 and NetCDF
+feeds:
+
+- **Dataset catalogue (`--sites dataset`)** — `sites.json` at the R2 bucket root, owned by
+  `azohra/acrophobia.ca`'s admin UI (West Kootenay club launches). This operator only reads it and
+  never writes it.
+- **Pan-Canadian XC hubs (`--sites xc-sites.json`)** — tracked in this repository for `azohra/xc`,
+  covering 19 cross-country corridors across BC, AB, SK, MB, YT, and ON.
+
+Regional models (`hrdps-west`, `hrrr-conus`, `rrfs`, `reps`, `raqdps`, and GOES-18) skip launches
+outside their domain automatically and record only the covered subset in each model's
+`manifest.json`. Continental and global models (`hrdps-continental`, `rdps`, `gdps`, `gfs`,
+`geps`) cover the full merged catalogue. Duplicate slugs with conflicting definitions fail the
+build immediately.
 
 ## Configuration
 
@@ -47,15 +61,18 @@ mise run build:data          # the full pass
 
 Run `mise run check` before opening a PR. It verifies the frozen install, runs the pinned
 engine's catalogue command into a temporary directory, checks the exported JSON and model slugs,
-and lints the workflows. The catalogue smoke test needs no credentials and touches no bucket;
-engine forecasting tests belong in Meteo.
+validates `xc-sites.json` with a dry-run build, and lints the workflows. The check needs no
+credentials and touches no bucket; engine forecasting tests belong in Meteo.
 
 ## Changing a launch site
 
-Site data lives in the bucket, not here. Add, move, or retire a launch in the acrophobia.ca admin,
-which publishes the updated `sites.json`. The next scheduled run picks it up automatically
-(`--sites dataset`), and the terrain job regenerates `site-context.json` whenever the site list
-changes — no manual step needed on this side.
+- **Acrophobia club launches:** add, move, or retire launches in the `acrophobia.ca` admin, which
+  publishes the updated `sites.json` to R2.
+- **XC hubs:** edit `xc-sites.json` via pull request here.
+
+The next scheduled run picks up changes to either catalogue automatically, and the terrain job
+(`meteo forecast terrain --sync --sites dataset --sites xc-sites.json`) regenerates
+`site-context.json` whenever the merged site list moves — no manual step needed.
 
 Site slugs are permanent: renaming a slug creates a new site, and the old slug's history is
 retired, not carried forward.

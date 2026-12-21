@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "sites": [
+    {
+      "slug": "bc-coast-pemberton",
+      "name": "Pemberton (Miller Ridge), BC",
+      "latitude": 50.32,
+      "longitude": -122.8,
+      "timeZone": "America/Vancouver"
+    },
+    {
+      "slug": "bc-interior-okanagan-kootenays",
+      "name": "Lumby / Vernon (Okanagan), BC",
+      "latitude": 50.25,
+      "longitude": -118.97,
+      "timeZone": "America/Vancouver"
+    },
+    {
+      "slug": "bc-cherryville",
+      "name": "Cherryville, BC",
+      "latitude": 50.25,
+      "longitude": -118.62,
+      "timeZone": "America/Vancouver"
+    },
+    {
+      "slug": "bc-rocky-mountain-trench",
+      "name": "Golden (Mt. 7), BC",
+      "latitude": 51.28,
+      "longitude": -116.89,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "slug": "bc-valemount",
+      "name": "Valemount, BC",
+      "latitude": 52.83,
+      "longitude": -119.26,
+      "timeZone": "America/Vancouver"
+    },
+    {
+      "slug": "bc-chilcotin-cariboo",
+      "name": "Alexis Creek (Chilcotin), BC",
+      "latitude": 52.08,
+      "longitude": -123.28,
+      "timeZone": "America/Vancouver"
+    },
+    {
+      "slug": "bc-ab-peace-country",
+      "name": "Dawson Creek (Peace Country), BC",
+      "latitude": 55.7,
+      "longitude": -120.23,
+      "timeZone": "America/Dawson_Creek"
+    },
+    {
+      "slug": "ab-foothills-wave",
+      "name": "Cowley / Pincher Creek, AB",
+      "latitude": 49.56,
+      "longitude": -114.08,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "slug": "ab-central-prairies",
+      "name": "Rosalind / Camrose, AB",
+      "latitude": 52.79,
+      "longitude": -112.46,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "slug": "ab-ryley",
+      "name": "Ryley, AB",
+      "latitude": 53.23,
+      "longitude": -112.22,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "slug": "ab-coronation",
+      "name": "Coronation, AB",
+      "latitude": 52.09,
+      "longitude": -111.45,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "slug": "ab-chipman",
+      "name": "Chipman, AB",
+      "latitude": 53.66,
+      "longitude": -112.64,
+      "timeZone": "America/Edmonton"
+    },
+    {
+      "slug": "sk-western-southern-prairies",
+      "name": "Eatonia, SK",
+      "latitude": 51.21,
+      "longitude": -109.38,
+      "timeZone": "America/Regina"
+    },
+    {
+      "slug": "sk-fairmount",
+      "name": "Fairmount / Kindersley, SK",
+      "latitude": 51.47,
+      "longitude": -109.42,
+      "timeZone": "America/Regina"
+    },
+    {
+      "slug": "sk-outlook",
+      "name": "Outlook, SK",
+      "latitude": 51.49,
+      "longitude": -107.05,
+      "timeZone": "America/Regina"
+    },
+    {
+      "slug": "sk-swift-current",
+      "name": "Swift Current, SK",
+      "latitude": 50.29,
+      "longitude": -107.8,
+      "timeZone": "America/Regina"
+    },
+    {
+      "slug": "mb-southern-prairies",
+      "name": "Brandon, MB",
+      "latitude": 49.84,
+      "longitude": -99.95,
+      "timeZone": "America/Winnipeg"
+    },
+    {
+      "slug": "yt-southern-plateau",
+      "name": "Whitehorse (Haeckel Hill), YT",
+      "latitude": 60.75,
+      "longitude": -135.22,
+      "timeZone": "America/Whitehorse"
+    },
+    {
+      "slug": "on-qc-flatlands",
+      "name": "Brussels, ON",
+      "latitude": 43.74,
+      "longitude": -81.25,
+      "timeZone": "America/Toronto"
+    }
+  ]
+}

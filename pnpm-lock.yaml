@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@azohra/meteo.forecast':
-        specifier: 0.7.5
-        version: 0.7.5
+        specifier: 0.8.0
+        version: 0.8.0
 
 packages:
 
@@ -27,8 +27,8 @@ packages:
     resolution: {integrity: sha512-teKbtv93PPtZBFUQutDLbozuY7e1btIeq0KyyOB3c7BolHOxKLY2xtG3ciL4PpTL0sQXVIjU/BFelJ69TuWebQ==}
     engines: {node: '>=22'}
 
-  '@azohra/meteo.forecast@0.7.5':
-    resolution: {integrity: sha512-zjo9kXF4yAIIM5I71TH0S4SY9pDtBlbvZrLuZYXx8A2rpKa1ESQ//c18yCySWa0gHHVWny4HcGnCzG4dEHCf9Q==}
+  '@azohra/meteo.forecast@0.8.0':
+    resolution: {integrity: sha512-4IHOWa1XvmH2wdrRjMIerOBCE9wubzb2XmOCJpXaLmYRFMon7xLmxaIZTxo+h5qJ9nrnPji11iJTUtezzOLwXA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -112,7 +112,7 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@azohra/meteo.forecast@0.7.5':
+  '@azohra/meteo.forecast@0.8.0':
     dependencies:
       '@azohra/meteo.briefing': 0.9.2
       '@azohra/meteo.core': 0.5.0
