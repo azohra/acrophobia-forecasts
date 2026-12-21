@@ -15,7 +15,28 @@ try {
   for (const model of catalogue.models) {
     assert(typeof model.slug === 'string' && model.slug.length > 0, 'Expected model slugs in the catalogue');
   }
-  console.log(`check: pinned engine exported ${catalogue.models.length} forecast models`);
+  const xcSites = JSON.parse(readFileSync('xc-sites.json', 'utf8'));
+  assert(Array.isArray(xcSites.sites) && xcSites.sites.length > 0, 'Expected nonempty xc-sites.json');
+  execFileSync(
+    'pnpm',
+    [
+      'exec',
+      'meteo',
+      'forecast',
+      'build',
+      '--model',
+      'hrdps-continental',
+      '--sites',
+      'xc-sites.json',
+      '--output',
+      join(directory, 'data'),
+      '--dry-run',
+    ],
+    { stdio: 'inherit', timeout: 10_000 },
+  );
+  console.log(
+    `check: pinned engine exported ${catalogue.models.length} forecast models and validated ${xcSites.sites.length} XC hubs`,
+  );
 } finally {
   rmSync(directory, { recursive: true, force: true });
 }
