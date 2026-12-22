@@ -43,7 +43,7 @@ flag "--s3-endpoint <url>" env="METEO_S3_ENDPOINT" required=#true help="R2 S3 en
 flag "--bucket <name>" env="METEO_R2_BUCKET" required=#true help="Destination R2 bucket name"
 '''
 run = [
-  'pnpm exec meteo forecast build --model {{vars.model}} --sites dataset --sites xc-sites.json --output data || echo "::warning::{{vars.name}} build failed"',
+  'pnpm exec meteo forecast build --model {{vars.model}} --sites dataset --sites xc-sites.json --corridors corridors.json --output data || echo "::warning::{{vars.name}} build failed"',
   'pnpm exec meteo forecast publish --model {{vars.model}}',
 ]
 

@@ -17,6 +17,8 @@ try {
   }
   const xcSites = JSON.parse(readFileSync('xc-sites.json', 'utf8'));
   assert(Array.isArray(xcSites.sites) && xcSites.sites.length > 0, 'Expected nonempty xc-sites.json');
+  const corridors = JSON.parse(readFileSync('corridors.json', 'utf8'));
+  assert(Array.isArray(corridors.corridors) && corridors.corridors.length > 0, 'Expected nonempty corridors.json');
   execFileSync(
     'pnpm',
     [
@@ -28,6 +30,8 @@ try {
       'hrdps-continental',
       '--sites',
       'xc-sites.json',
+      '--corridors',
+      'corridors.json',
       '--output',
       join(directory, 'data'),
       '--dry-run',
@@ -35,7 +39,7 @@ try {
     { stdio: 'inherit', timeout: 10_000 },
   );
   console.log(
-    `check: pinned engine exported ${catalogue.models.length} forecast models and validated ${xcSites.sites.length} XC hubs`,
+    `check: pinned engine exported ${catalogue.models.length} forecast models and validated ${xcSites.sites.length} XC hubs + ${corridors.corridors.length} corridors`,
   );
 } finally {
   rmSync(directory, { recursive: true, force: true });

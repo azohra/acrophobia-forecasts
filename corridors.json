@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "corridors": [
+    {
+      "slug": "ab-sk-prairies",
+      "name": "Alberta–Saskatchewan Prairie Corridor",
+      "bounds": [-114.5, 49.0, -104.5, 54.0],
+      "spacingKm": 60
+    },
+    {
+      "slug": "bc-trench-interior",
+      "name": "BC Coast, Interior, Trench & Foothills",
+      "bounds": [-123.5, 49.0, -115.0, 53.0],
+      "spacingKm": 65
+    },
+    {
+      "slug": "peace-country",
+      "name": "BC–Alberta Peace Country",
+      "bounds": [-122.0, 55.0, -117.5, 57.5],
+      "spacingKm": 65
+    },
+    {
+      "slug": "yukon-klondike",
+      "name": "Yukon Klondike Corridor",
+      "bounds": [-139.5, 60.0, -133.5, 64.2],
+      "spacingKm": 75
+    },
+    {
+      "slug": "manitoba-prairies",
+      "name": "Southern Manitoba Prairies",
+      "bounds": [-101.8, 49.0, -96.5, 51.8],
+      "spacingKm": 65
+    },
+    {
+      "slug": "ontario-flatlands",
+      "name": "Southwestern Ontario Flatlands",
+      "bounds": [-82.0, 42.8, -77.5, 45.2],
+      "spacingKm": 65
+    }
+  ]
+}
